@@ -333,7 +333,7 @@ const handleSendChatMessage = async () => {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
 
     // Build the system prompt using the existing AI Context generator
     const systemPrompt = buildAIContext();
@@ -357,10 +357,10 @@ User Query: ${newUserMsg.text}
 
     setChatMessages((prev) => [...prev, { role: "bot", text }]);
   } catch (error) {
-    console.error("Chat API Error:", error);
+    console.error("Chat API Error Detailed:", error);
     setChatMessages((prev) => [
       ...prev,
-      { role: "bot", text: "Sorry, I encountered an error while processing your request. Please try again." }
+      { role: "bot", text: `Sorry, I encountered an error: ${error.message || "Unknown error"}. Please try again.` }
     ]);
     } finally {
       setIsLoadingChat(false);
